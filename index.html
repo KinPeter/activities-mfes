@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>activities-mfes — demo host</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem auto;
+        max-width: 40rem;
+      }
+      pk-activity-list,
+      pk-activity-detail {
+        display: block;
+        margin-block: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>activities-mfes</h1>
+    <p>
+      Demo host page — the custom elements below are registered by
+      <code>src/index.ts</code>.
+    </p>
+
+    <pk-activity-list></pk-activity-list>
+    <pk-activity-detail activity-id="act-002"></pk-activity-detail>
+
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>
