@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>activities-mfes — static host demo</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem auto;
+        max-width: 40rem;
+      }
+      pk-activity-list,
+      pk-activity-detail {
+        display: block;
+        margin-block: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>activities-mfes</h1>
+    <p>
+      Static host page — loads the built artifact
+      <code>/activities-mfes.js</code> exactly like a deployed host application
+      would.
+    </p>
+
+    <pk-activity-list></pk-activity-list>
+    <pk-activity-detail activity-id="act-001"></pk-activity-detail>
+
+    <h2>Injected environment</h2>
+    <pre id="env">(not loaded)</pre>
+
+    <!-- Runtime configuration, generated per request by demo/server.mjs -->
+    <script src="/env.js"></script>
+    <!-- The released microfrontend bundle -->
+    <script src="/activities-mfes.js"></script>
+    <script>
+      document.getElementById('env').textContent = JSON.stringify(
+        window.__ENV__,
+        null,
+        2,
+      );
+    </script>
+  </body>
+</html>

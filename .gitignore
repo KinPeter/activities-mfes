@@ -1,4 +1,8 @@
 node_modules/
 dist/
 .DS_Store
-.tmp/
+
+# Local environment files (.env.example stays tracked as the template)
+.env
+.env.*
+!.env.example

@@ -24,9 +24,23 @@
       <code>src/index.ts</code>.
     </p>
 
+    <!-- Runtime config: generated in dev by the env-injection plugin in
+         vite.config.ts, from .env — same shape as the static demo server -->
+    <script src="/env.js"></script>
+
     <pk-activity-list></pk-activity-list>
     <pk-activity-detail activity-id="act-002"></pk-activity-detail>
 
+    <h2>Injected environment</h2>
+    <pre id="env">(not loaded)</pre>
+
     <script type="module" src="/src/index.ts"></script>
+    <script>
+      document.getElementById('env').textContent = JSON.stringify(
+        window.__ENV__,
+        null,
+        2,
+      );
+    </script>
   </body>
 </html>
