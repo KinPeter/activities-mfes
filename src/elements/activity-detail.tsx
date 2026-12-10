@@ -11,7 +11,9 @@ export function ActivityDetail({ activityId }: ActivityDetailProps) {
           Showing details for <code>{activityId}</code>.
         </p>
       ) : (
-        <p>No <code>activity-id</code> attribute set.</p>
+        <p>
+          No <code>activity-id</code> attribute set.
+        </p>
       )}
     </section>
   );
