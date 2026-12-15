@@ -11,10 +11,16 @@
         margin: 2rem auto;
         max-width: 40rem;
       }
-      pk-activity-list,
-      pk-activity-detail {
+      /* Host-side wrapper with the panel chrome (fixed width + border),
+         like a real host application would give the element. */
+      .stats-wrapper {
+        width: 340px;
+        margin-block: 2rem;
+      }
+      pk-activity-stats {
         display: block;
-        margin-block: 1rem;
+        /* The element fills whatever space its host wrapper gives it. */
+        width: 100%;
       }
     </style>
   </head>
@@ -29,13 +35,40 @@
          vite.config.ts, from .env — same shape as the static demo server -->
     <script src="/env.js"></script>
 
-    <pk-activity-list></pk-activity-list>
-    <pk-activity-detail activity-id="act-002"></pk-activity-detail>
+    <div class="stats-wrapper">
+      <pk-activity-stats></pk-activity-stats>
+    </div>
+    <button id="trigger-refetch" class="pkc-btn" type="button">
+      Trigger refetch
+    </button>
 
     <h2>Injected environment</h2>
     <pre id="env">(not loaded)</pre>
 
     <script type="module" src="/src/index.ts"></script>
+    <script type="module">
+      // Host wiring demo: the auth token lives in localStorage under the
+      // storage key the component receives via its `context` input.
+      localStorage.setItem(
+        window.__ENV__.AUTH_STORAGE_KEY,
+        JSON.stringify({ token: window.__ENV__.AUTH_TOKEN }),
+      );
+
+      // Host wiring demo: static config in via the `context` property.
+      const stats = document.querySelector('pk-activity-stats');
+      stats.context = {
+        apiBaseUrl: window.__ENV__.API_BASE_URL,
+        authStorageKey: window.__ENV__.AUTH_STORAGE_KEY,
+      };
+
+      // Host wiring demo: bumping `refetch-key` triggers a refetch.
+      let refetchKey = 0;
+      document
+        .getElementById('trigger-refetch')
+        .addEventListener('click', () => {
+          stats.setAttribute('refetch-key', String(++refetchKey));
+        });
+    </script>
     <script>
       document.getElementById('env').textContent = JSON.stringify(
         window.__ENV__,
