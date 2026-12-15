@@ -3,8 +3,7 @@
 // in public-env.ts — the injection point for runtime configuration.
 //
 // Usage:
-//   npm run build
-//   npm run demo                      # loads .env automatically if present
+//   npm run demo  # builds, then serves (loads .env if present)
 //   API_BASE_URL=https://api.example.test npm run demo   # overrides .env
 import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
