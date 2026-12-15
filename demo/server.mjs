@@ -12,6 +12,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PUBLIC_ENV_KEYS, buildEnvScript } from '../public-env.ts';
+import { PKCDS_ROUTE, injectPkcdsLink, resolvePkcdsUri } from '../pkcds.ts';
 
 const rootDir = fileURLToPath(new URL('..', import.meta.url));
 const demoDir = join(rootDir, 'demo');
@@ -57,10 +58,51 @@ const server = createServer(async (req, res) => {
       return;
     }
 
-    const filePath =
-      pathname === '/'
-        ? join(demoDir, 'index.html')
-        : resolveInside(distDir, pathname);
+    if (pathname === PKCDS_ROUTE) {
+      // Serves the local design-system stylesheet when PKCDS_URI is a path.
+      const { localFile } = resolvePkcdsUri(process.env.PKCDS_URI);
+      res.setHeader('cache-control', 'no-store');
+      if (!localFile) {
+        send(
+          res,
+          404,
+          'text/plain; charset=utf-8',
+          'PKCDS_URI is not set to a local file.',
+        );
+        return;
+      }
+      try {
+        send(
+          res,
+          200,
+          'text/css; charset=utf-8',
+          req.method === 'HEAD' ? null : await readFile(localFile),
+        );
+      } catch {
+        send(
+          res,
+          404,
+          'text/plain; charset=utf-8',
+          `PKCDS stylesheet not found: ${localFile}`,
+        );
+      }
+      return;
+    }
+
+    if (pathname === '/') {
+      // Injects the PKCDS <link> into the demo page as it is served.
+      const { href } = resolvePkcdsUri(process.env.PKCDS_URI);
+      const html = await readFile(join(demoDir, 'index.html'), 'utf8');
+      send(
+        res,
+        200,
+        MIME_TYPES['.html'],
+        req.method === 'HEAD' ? null : injectPkcdsLink(html, href),
+      );
+      return;
+    }
+
+    const filePath = resolveInside(distDir, pathname);
     if (!filePath) {
       send(res, 404, 'text/plain; charset=utf-8', 'Not Found');
       return;

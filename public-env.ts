@@ -4,10 +4,13 @@
 //
 // Everything listed here ends up on window.__ENV__ in the browser — keep
 // values client-safe.
+//
+// Note: PKCDS_URI is deliberately *not* a runtime variable — it is resolved
+// at serve time (see pkcds.ts) and injected as a <link> in the host pages.
 export const PUBLIC_ENV_KEYS = [
   'API_BASE_URL',
   'AUTH_TOKEN',
-  'PKCDS_URI',
+  'AUTH_STORAGE_KEY',
 ] as const;
 
 export function buildEnvScript(
