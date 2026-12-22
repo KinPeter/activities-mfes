@@ -8,7 +8,7 @@ that any host app loads like a plain script.
 
 - `npm run dev` — Vite dev harness (`index.html`), the page to develop against.
 - `npm run build` — `tsc --noEmit` + `vite build` → `dist/activities-mfes.js`.
-- `npm run demo` — builds first, then serves the static host demo on port 4173. Loads `.env` automatically.
+- `npm run demo` — builds first, then serves the static host demo on port 5502. Loads `.env` automatically.
 - `npm run typecheck`, `npm run lint` (oxlint), `npm run format:check`
   (prettier). There is **no test suite** — the verification combo is
   typecheck + lint + format:check, plus `build` whenever `src/` changed.

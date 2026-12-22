@@ -125,7 +125,7 @@ const server = createServer(async (req, res) => {
   }
 });
 
-const port = Number(process.env.PORT) || 4173;
+const port = Number(process.env.PORT) || 5502;
 server.on('error', (error) => {
   console.error(
     error.code === 'EADDRINUSE'

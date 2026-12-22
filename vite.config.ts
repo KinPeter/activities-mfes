@@ -69,6 +69,8 @@ function pkcdsStyles(): Plugin {
 
 export default defineConfig({
   plugins: [react(), envInjection(), pkcdsStyles()],
+  // The API's CORS config allows these exact origins (5501 dev, 5502 demo).
+  server: { port: 5501 },
   // Library mode skips Vite's default NODE_ENV replacement, so React's
   // environment checks would leak `process` into the browser bundle (and
   // pull in the development builds). This artifact always targets production.

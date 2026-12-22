@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
+import { ErrorState } from './components/ErrorState';
+import { StatsSummary } from './components/StatsSummary';
 import { ActivityStatsContext } from './context';
+import { useActivityData } from './hooks/useActivityData';
+import { useInitState } from './hooks/useInitState';
 
 export interface ActivityStatsProps {
   /** Static config the host app passes in (set as a `context` property). */
@@ -12,34 +15,42 @@ export interface ActivityStatsProps {
 }
 
 export function ActivityStats({ context, refetchKey }: ActivityStatsProps) {
-  const [fetchCount, setFetchCount] = useState(0);
-
-  // Refetch on mount, when the host provides `context`, and whenever
-  // `refetch-key` changes.
-  useEffect(() => {
-    if (!context) return;
-    // TODO: fetch stats from `${context.apiBaseUrl}`, using the auth token
-    // from localStorage under `context.authStorageKey`.
-    queueMicrotask(() => setFetchCount((count) => count + 1));
-    // `refetchKey` is a pure trigger — the effect must re-run when it
-    // changes even though the value itself is never read.
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies
-  }, [context, refetchKey]);
+  const init = useInitState(context);
+  const { state, fetchMore } = useActivityData(context, refetchKey);
 
   return (
-    <section>
-      <h2>Activity stats</h2>
-      {context ? (
-        <ActivityStatsContext.Provider value={context}>
-          <p>
-            API base URL: <code>{context.apiBaseUrl}</code> — fetched{' '}
-            {fetchCount} time{fetchCount === 1 ? '' : 's'}.
-          </p>
-        </ActivityStatsContext.Provider>
-      ) : (
+    // App root level: everything renders inside a PKCDS card that fills
+    // the element's box, so inner components don't have to care about it.
+    <section className="pkc-card" style={{ width: '100%' }}>
+      {init.status === 'waiting' && (
         <p>
           Waiting for the <code>context</code> input from the host app.
         </p>
+      )}
+      {init.status === 'missing-context' && (
+        <ErrorState message="Missing MFE context" />
+      )}
+      {init.status === 'not-authenticated' && (
+        <ErrorState message="Host app is not authenticated" />
+      )}
+      {init.status === 'ready' && (
+        <ActivityStatsContext.Provider value={init.context}>
+          {state.status === 'loading' && <p>Loading…</p>}
+          {state.status === 'error' && <ErrorState message={state.message} />}
+          {state.status === 'ready' && (
+            <>
+              <StatsSummary stats={state.stats} />
+              <p>
+                {state.activities.length} walk/ride activities and{' '}
+                {state.steps.length} step records fetched for {state.from} –{' '}
+                {state.to}.
+              </p>
+              <button className="pkc-btn" type="button" onClick={fetchMore}>
+                Fetch 90 more days
+              </button>
+            </>
+          )}
+        </ActivityStatsContext.Provider>
       )}
     </section>
   );

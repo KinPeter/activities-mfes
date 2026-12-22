@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.tmp/
 .DS_Store
 
 # Local environment files (.env.example stays tracked as the template)
