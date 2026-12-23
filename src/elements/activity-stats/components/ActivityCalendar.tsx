@@ -1,4 +1,10 @@
 import type { CSSProperties } from 'react';
+import {
+  CELL_GAP,
+  CELL_SIZE,
+  LABEL_HEIGHT,
+  SCROLLBAR_RESERVE,
+} from '../constants';
 import { useScrollToEnd } from '../hooks/useScrollToEnd';
 import type { ActivityLevel, DayActivity } from '../types';
 import type { CalendarColumn } from '../utils/calendar';
@@ -14,13 +20,6 @@ const HEAT_MIX: Record<ActivityLevel, string> = {
   active: '78%',
   very: '100%',
 };
-
-const CELL_SIZE = 12;
-const CELL_GAP = 3;
-const LABEL_HEIGHT = 14;
-/** Space reserved under the grid, so the horizontal scrollbar covers this
- *  band instead of the bottom row of days whenever it appears. */
-const SCROLLBAR_RESERVE = 14;
 
 const CELL_BOX: CSSProperties = {
   width: CELL_SIZE,

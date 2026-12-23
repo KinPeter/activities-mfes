@@ -1,4 +1,5 @@
 import { ActivityCalendar } from './components/ActivityCalendar';
+import { CalendarLoader } from './components/CalendarLoader';
 import { ErrorState } from './components/ErrorState';
 import { ActivityStatsContext } from './context';
 import { useActivityData } from './hooks/useActivityData';
@@ -17,7 +18,7 @@ export interface ActivityStatsProps {
 
 export function ActivityStats({ context, refetchKey }: ActivityStatsProps) {
   const init = useInitState(context);
-  const { state, fetchMore } = useActivityData(context, refetchKey);
+  const { state /* fetchMore */ } = useActivityData(context, refetchKey);
   const columns = useCalendar(state);
 
   return (
@@ -37,14 +38,20 @@ export function ActivityStats({ context, refetchKey }: ActivityStatsProps) {
       )}
       {init.status === 'ready' && (
         <ActivityStatsContext.Provider value={init.context}>
-          {state.status === 'loading' && <p>Loading…</p>}
           {state.status === 'error' && <ErrorState message={state.message} />}
-          {state.status === 'ready' && (
+          {/* Loading and ready share one shape — a graph-height block plus
+              the button — so the card never jumps between the two. */}
+          {state.status !== 'error' && (
             <>
-              <ActivityCalendar columns={columns} />
+              {state.status === 'loading' ? (
+                <CalendarLoader />
+              ) : (
+                <ActivityCalendar columns={columns} />
+              )}
+              {/* Temporarily hidden feature
               <button className="pkc-btn" type="button" onClick={fetchMore}>
                 Fetch 90 more days
-              </button>
+              </button> */}
             </>
           )}
         </ActivityStatsContext.Provider>
