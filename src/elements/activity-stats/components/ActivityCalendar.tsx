@@ -35,10 +35,17 @@ function cellStyle(day: DayActivity): CSSProperties {
   };
 }
 
+/** Dotted date plus only the parts that happened — zero values stay
+ *  hidden, and the level speaks through the cell's brightness, not text. */
 function tooltip(day: DayActivity): string {
-  return `${day.date} — ${day.walkKm.toFixed(1)} km walk, ${day.rideKm.toFixed(
-    1,
-  )} km ride, ${day.steps} steps (${day.level})`;
+  const parts: string[] = [];
+  const walk = day.walkKm.toFixed(1);
+  if (walk !== '0.0') parts.push(`${walk} km walk`);
+  const ride = day.rideKm.toFixed(1);
+  if (ride !== '0.0') parts.push(`${ride} km ride`);
+  if (day.steps !== 0) parts.push(`${day.steps} steps`);
+  const details = parts.length > 0 ? ` — ${parts.join(', ')}` : '';
+  return `${day.date.replace(/-/g, '.')}${details}`;
 }
 
 /**
