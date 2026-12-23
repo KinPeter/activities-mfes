@@ -1,7 +1,8 @@
+import { ActivityCalendar } from './components/ActivityCalendar';
 import { ErrorState } from './components/ErrorState';
-import { StatsSummary } from './components/StatsSummary';
 import { ActivityStatsContext } from './context';
 import { useActivityData } from './hooks/useActivityData';
+import { useCalendar } from './hooks/useCalendar';
 import { useInitState } from './hooks/useInitState';
 
 export interface ActivityStatsProps {
@@ -17,6 +18,7 @@ export interface ActivityStatsProps {
 export function ActivityStats({ context, refetchKey }: ActivityStatsProps) {
   const init = useInitState(context);
   const { state, fetchMore } = useActivityData(context, refetchKey);
+  const columns = useCalendar(state);
 
   return (
     // App root level: everything renders inside a PKCDS card that fills
@@ -39,12 +41,7 @@ export function ActivityStats({ context, refetchKey }: ActivityStatsProps) {
           {state.status === 'error' && <ErrorState message={state.message} />}
           {state.status === 'ready' && (
             <>
-              <StatsSummary stats={state.stats} />
-              <p>
-                {state.activities.length} walk/ride activities and{' '}
-                {state.steps.length} step records fetched for {state.from} –{' '}
-                {state.to}.
-              </p>
+              <ActivityCalendar columns={columns} />
               <button className="pkc-btn" type="button" onClick={fetchMore}>
                 Fetch 90 more days
               </button>

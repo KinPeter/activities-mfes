@@ -58,6 +58,24 @@ export interface StepsItem {
   date: string;
 }
 
+/** How active a day was — the calendar's five brightness levels. */
+export type ActivityLevel = 'lazy' | 'little' | 'fairly' | 'active' | 'very';
+
+/** One day of the calendar: what was done, and how brightly it glows. */
+export interface DayActivity {
+  /** YYYY-MM-DD. */
+  date: string;
+  /** Summed walking distance that day, in km. */
+  walkKm: number;
+  /** Summed cycling distance that day, in km. */
+  rideKm: number;
+  /** Steps walked that day. */
+  steps: number;
+  /** Fulfilment sum: how many of the day's daily goals it delivered. */
+  score: number;
+  level: ActivityLevel;
+}
+
 /** Data state of the `useActivityData` hook. */
 export type ActivityDataState =
   | { status: 'loading' }

@@ -2,26 +2,25 @@ import { useEffect, useState } from 'react';
 import type { ActivityStatsContext } from '../context';
 import type { ActivityDataState } from '../types';
 import { fetchActivities, fetchActivityStats, fetchSteps } from '../utils/api';
+import { addDays, toDateString } from '../utils/date';
 
-/** Number of days in one fetch window. */
-const WINDOW_DAYS = 90;
+/** Days fetched on the very first load. */
+const INITIAL_WINDOW_DAYS = 180;
 
-/** Local-time YYYY-MM-DD string, the format the API expects. */
-function toDateString(date: Date): string {
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${day}`;
-}
+/** Days each "fetch more" step adds into the past. */
+const MORE_WINDOW_DAYS = 90;
 
 /**
- * The fetch window: the last WINDOW_DAYS days (inclusive), extended
- * further back by `chunksBack` additional 90-day chunks — each
- * "fetch more" grows the window into the past.
+ * The fetch window: the last INITIAL_WINDOW_DAYS days (inclusive),
+ * extended further back by `moreChunks` additional MORE_WINDOW_DAYS
+ * chunks — each "fetch more" grows the window into the past.
  */
-function computeWindow(chunksBack: number): { from: string; to: string } {
+function computeWindow(moreChunks: number): { from: string; to: string } {
   const to = new Date();
-  const from = new Date(to);
-  from.setDate(from.getDate() - WINDOW_DAYS * (chunksBack + 1) + 1);
+  const from = addDays(
+    to,
+    -(INITIAL_WINDOW_DAYS + moreChunks * MORE_WINDOW_DAYS) + 1,
+  );
   return { from: toDateString(from), to: toDateString(to) };
 }
 
