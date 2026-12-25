@@ -21,6 +21,21 @@ const ACTIVITY_LEVELS: { level: ActivityLevel; max: number }[] = [
   { level: 'very', max: Infinity },
 ];
 
+/**
+ * Single-activity shortcuts: one obviously huge value makes the day
+ * "very active" on its own, without consulting the fulfilment sum.
+ * Raw units (km / steps) — tweak here like the levels above.
+ */
+const MONSTER_DAY = { walkKm: 10, rideKm: 20, steps: 15000 };
+
+function isMonsterDay(walkKm: number, rideKm: number, steps: number): boolean {
+  return (
+    walkKm > MONSTER_DAY.walkKm ||
+    rideKm > MONSTER_DAY.rideKm ||
+    steps > MONSTER_DAY.steps
+  );
+}
+
 function levelFor(score: number): ActivityLevel {
   for (const { level, max } of ACTIVITY_LEVELS) {
     if (score < max) return level;
@@ -72,7 +87,9 @@ export function buildDayActivities(
       rideKm,
       steps: daySteps,
       score,
-      level: levelFor(score),
+      // The monster shortcut speaks first; the fulfilment sum only when
+      // no single activity was obviously huge.
+      level: isMonsterDay(walkKm, rideKm, daySteps) ? 'very' : levelFor(score),
     });
   }
   return days;
