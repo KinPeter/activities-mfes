@@ -13,6 +13,19 @@ that any host app loads like a plain script.
   (prettier). There is **no test suite** — the verification combo is
   typecheck + lint + format:check, plus `build` whenever `src/` changed.
 
+## Deployment
+
+- Releases are tag-driven: pushing a `v*` tag (matching the
+  `package.json` version) triggers `.github/workflows/release.yml`,
+  which builds the bundle and attaches it to a GitHub Release. No npm
+  publish — the release asset *is* the artifact.
+- Hosts consume it with a tag-pinned script src, e.g.
+  `https://github.com/KinPeter/activities-mfes/releases/download/v0.1.0/activities-mfes.js`.
+  The asset filename is stable (`activities-mfes.js`); the version
+  lives in the tag, so hosts pin an exact version and never upgrade
+  implicitly. The IIFE bundles React, so a host needs nothing else —
+  just the `context` property and the token in localStorage.
+
 ## Ground rules
 
 - Register each element in `src/index.ts` via
