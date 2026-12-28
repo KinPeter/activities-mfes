@@ -18,7 +18,7 @@ that any host app loads like a plain script.
 - Releases are tag-driven: pushing a `v*` tag (matching the
   `package.json` version) triggers `.github/workflows/release.yml`,
   which builds the bundle and attaches it to a GitHub Release. No npm
-  publish — the release asset *is* the artifact.
+  publish — the release asset _is_ the artifact.
 - Hosts consume it with a tag-pinned script src, e.g.
   `https://github.com/KinPeter/activities-mfes/releases/download/v0.1.0/activities-mfes.js`.
   The asset filename is stable (`activities-mfes.js`); the version

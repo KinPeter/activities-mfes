@@ -3,7 +3,7 @@ import { GRAPH_HEIGHT } from '../constants';
 const DOTS = [0, 1, 2, 3];
 
 /**
- * Loading state: the PKCDS medium loader, centered in a block that
+ * Loading state: the PKCDS small loader, centered in a block that
  * reserves exactly the graph's height — so the card is the same size
  * whether it is loading, loading-done, or ready.
  */
@@ -17,7 +17,7 @@ export function CalendarLoader() {
         justifyContent: 'center',
       }}
     >
-      <span className="pkc-loader pkc-loader-md">
+      <span className="pkc-loader pkc-loader-sm">
         {DOTS.map((dot) => (
           <span className="pkc-loader-dot" key={dot} />
         ))}
